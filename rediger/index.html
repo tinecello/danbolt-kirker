@@ -54,7 +54,7 @@ textarea{min-height:96px;resize:vertical}
     </fieldset>
     <div id="grupper" style="display:contents"></div>
     <div class="linje">
-      <button type="submit" id="lagre">Lagre og publiser</button>
+      <button type="submit" id="lagre">Lagre</button>
       <span id="status" role="status" class="dempet"></span>
     </div>
   </form>
@@ -76,7 +76,7 @@ textarea{min-height:96px;resize:vertical}
     document.title = j.navn + ' – oppdater praktisk informasjon';
     $('tittel').textContent = j.navn;
     $('intro').innerHTML = '';
-    $('intro').append('Her oppdaterer dere den praktiske informasjonen på ', el('a', { href: j.side, target: '_blank', rel: 'noopener' }, 'kirkens side'), '. Siden leses av ansatte, frivillige, begravelsesbyråer, kor og konsertarrangører, og den er åpen for alle. Skriv kort og konkret, og la felt stå tomme hvis de ikke gjelder dere. Endringene publiseres med en gang.');
+    $('intro').append('Her oppdaterer dere den praktiske informasjonen på ', el('a', { href: j.side, target: '_blank', rel: 'noopener' }, 'kirkens side'), '. Siden leses av ansatte, frivillige, begravelsesbyråer, kor og konsertarrangører, og den er åpen for alle. Skriv kort og konkret, og la felt stå tomme hvis de ikke gjelder dere. Endringene publiseres på siden i løpet av natten.');
     felt = j.felt;
     var grupper = {};
     felt.forEach(function (f) {
@@ -103,7 +103,7 @@ textarea{min-height:96px;resize:vertical}
     $('lagre').disabled = true; $('status').textContent = 'Lagrer …';
     fetch('/api/kirke', { method: 'PUT', headers: Object.assign({ 'content-type': 'application/json' }, hode), body: JSON.stringify(ut) })
       .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.feil); return j; }); })
-      .then(function () { endret = false; $('status').textContent = 'Lagret. Endringene vises på kirkens side om omtrent ett minutt.'; })
+      .then(function () { endret = false; $('status').textContent = 'Lagret. Endringene vises på kirkens side i morgen tidlig.'; })
       .catch(function (f) { $('status').textContent = (f.message || 'Lagringen feilet.') + ' Ingenting er endret på siden.'; })
       .then(function () { $('lagre').disabled = false; });
   });

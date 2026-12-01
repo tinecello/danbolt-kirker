@@ -60,4 +60,7 @@ for (const f of ['stil.css', 'kirke.css', 'fonter', 'bilder', 'danbolt-rom-logo.
   if (existsSync(join(rot, f))) cpSync(join(rot, f), join(ut, f), { recursive: true });
 }
 
+// Hvilken commit som ligger ute – brukes av den samlede publiseringen.
+writeFileSync(join(ut, 'versjon.json'), JSON.stringify({ commit: process.env.COMMIT_REF || null, bygget: new Date().toISOString() }) + '\n');
+
 console.log(`Bygget ${kirker.filter(x => !x.k.kommer).length} kirkeside(r) og forsiden. Skjult: ${kirker.length - synlige.length}.`);
