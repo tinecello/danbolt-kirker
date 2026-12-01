@@ -1,5 +1,7 @@
 // API for redigeringssidene. All lagring skjer som vanlige endringer i GitHub-repoet,
-// så Netlify bygger siden på nytt og historikken tar vare på alt som er endret.
+// så historikken tar vare på alt som er endret. Lagringen publiserer IKKE siden
+// (commit-meldingene får [skip netlify]); endringene sendes ut samlet hver natt
+// eller med «Publiser nå» i admin. Se _verktoy/publiser.mjs.
 //
 //   /api/kirke  – kirken selv: leser og lagrer bare _data/<slug>.praktisk.json
 //   /api/panel  – egen lenke per kirke: laster bare opp skjermbildet av styringspanelet
@@ -11,6 +13,7 @@
 //   LENKE_HEMMELIGHET  – tilfeldig tekst som kirkenes hemmelige lenker lages av
 import { createHmac, createHash, timingSafeEqual } from 'node:crypto';
 import { FELT, TOM_PRAKTISK, SLUG_RE, sideSti } from '../../_verktoy/felt.mjs';
+import { status as publiseringsstatus, publiser } from '../../_verktoy/publiser.mjs';
 
 const REPO = 'tinecello/danbolt-kirker';
 const env = n => Netlify.env.get(n) || '';
@@ -55,7 +58,7 @@ async function lesJson(sti) {
 async function skrivFil(sti, base64, melding, sha) {
   const r = await gh(sti, {
     method: 'PUT',
-    body: JSON.stringify({ message: melding, content: base64, branch: gren(), ...(sha ? { sha } : {}) }),
+    body: JSON.stringify({ message: `${melding} [skip netlify]`, content: base64, branch: gren(), ...(sha ? { sha } : {}) }),
   });
   if (r.status === 409 || r.status === 422) throw new Feil(409, 'Noen andre har lagret i mellomtiden. Last siden på nytt og gjør endringen en gang til.');
   if (r.status === 401 || r.status === 403 || r.status === 404) throw new Feil(503, 'Lagringen har ikke skrivetilgang til GitHub. Tilgangsnøkkelen må fornyes.');
@@ -250,6 +253,17 @@ async function admin(req) {
       await skrivJson(`_data/${ny}.json`, data, `${navn}: ny kirkeside${inn.skjult ? ' (skjult)' : ''}`, finnes?.sha);
       if (!(await lesFil(`_data/${ny}.praktisk.json`))) await skrivJson(`_data/${ny}.praktisk.json`, TOM_PRAKTISK(), `${navn}: tom praktisk-fil`);
       return svar({ ok: true, slug: ny });
+    }
+    case 'publiseringsstatus': {
+      const s = await publiseringsstatus().catch(() => null);
+      return svar({ venter: s ? s.venter : null });
+    }
+    case 'publiser': {
+      try {
+        return svar(await publiser('admin'));
+      } catch (f) {
+        throw new Feil(502, f.message);
+      }
     }
     default:
       throw new Feil(400, 'Ukjent handling.');

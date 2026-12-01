@@ -9,7 +9,7 @@
 | Kirken | Sin egen hemmelige lenke (`/rediger/#…`) | Praktisk informasjon og kontaktperson |
 | Danbolt | `/admin/` (passord) | Bilder, plantegning og punkter, panel, tekster, nye kirker, kirkens lenke |
 
-Alt som lagres, blir en vanlig endring i dette repoet. Netlify bygger da sidene på nytt, og endringen er ute etter omtrent ett minutt. Historikken i GitHub viser hvem som endret hva, og alt kan rulles tilbake.
+Alt som lagres, blir en vanlig endring i dette repoet, men publiseres ikke med en gang (hver publisering koster Netlify-kreditter). Alt som er lagret, sendes ut samlet hver natt kl. 03, eller med en gang når Danbolt trykker «Publiser nå» i admin. Er ingenting endret, publiseres ingenting. Historikken i GitHub viser hvem som endret hva, og alt kan rulles tilbake.
 
 ## Filene
 
@@ -27,9 +27,10 @@ En kirke med `"skjult": true` vises ikke på forsiden. Den har bare en forhånds
 
 ## Oppsett i Netlify (gjøres én gang)
 
-Tre miljøvariabler på prosjektet `danbolt-kirker`, med scope **Functions**:
+Fire miljøvariabler på prosjektet `danbolt-kirker`, med scope **Functions**:
 
 - `GITHUB_TOKEN` – fine-grained token fra GitHub med tilgang til bare dette repoet og rettigheten **Contents: Read and write**
+- `BYGG_HOOK` – adressen til en build hook (Netlify → Project configuration → Build & deploy → Build hooks). Brukes av den samlede publiseringen.
 - `ADMIN_PASSORD` – passordet til `/admin/` (minst 8 tegn, helst en lang setning)
 - `LENKE_HEMMELIGHET` – en lang tilfeldig tekst. Byttes den, slutter alle kirkenes lenker å virke.
 

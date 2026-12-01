@@ -90,7 +90,7 @@ dialog::backdrop{background:#25211fb0}
     <div id="faner" role="tablist"></div>
     <main id="innhold"></main>
   </div>
-  <div id="linje"><div class="a-inn"><span id="status" role="status"></span><a class="a-knapp" id="apne" target="_blank" rel="noopener">Se siden</a><button class="a-hoved" id="lagre" type="button">Lagre</button></div></div>
+  <div id="linje"><div class="a-inn"><span id="status" role="status"></span><a class="a-knapp" id="apne" target="_blank" rel="noopener">Se siden</a><button class="a-knapp" id="publiser" type="button" title="Sender ut alt som er lagret. Uten dette publiseres det automatisk i natt.">Publiser nå</button><button class="a-hoved" id="lagre" type="button">Lagre</button></div></div>
 </div>
 
 <dialog id="nydialog">
@@ -274,7 +274,7 @@ function tegn() {
 function faneBilder(m) {
   var samlet = alleBilder(), alle = samlet.filter(function (x) { return !x.b.skjul; }), fjernet = samlet.filter(function (x) { return x.b.skjul; });
   var inne = alle.filter(function (x) { return x.b.src; }).length, tomme = alle.filter(function (x) { return !x.b.src; }), forrige = '';
-  m.append(h('h2', { text: 'Bilder' }), h('p', { class: 'a-dempet', text: inne + ' av ' + alle.length + ' bilder er lagt inn. Bildet lagres og publiseres med en gang du har valgt det. På mobil kan du ta bildet direkte. Bilder og plasser du ikke trenger, fjerner du med «Fjern». Trykk Lagre når du er ferdig.' }));
+  m.append(h('h2', { text: 'Bilder' }), h('p', { class: 'a-dempet', text: inne + ' av ' + alle.length + ' bilder er lagt inn. Bildet lagres med en gang du har valgt det. På mobil kan du ta bildet direkte. Bilder og plasser du ikke trenger, fjerner du med «Fjern». Trykk Lagre når du er ferdig.' }));
   if (tomme.length > 1) m.append(h('div', { class: 'a-flex' }, h('button', { type: 'button', text: 'Fjern alle ' + tomme.length + ' plasser uten bilde', on: { click: function () {
     if (!confirm('Fjerne alle ' + tomme.length + ' bildeplasser som ikke har bilde? Du kan ta dem tilbake nederst på siden.')) return;
     tomme.forEach(function (x) { x.b.skjul = true; }); merk(); tegn(); } } })));
@@ -459,7 +459,7 @@ function faneTekst(m) {
 
 function faneLenke(m) {
   var full = location.origin + lenke, inn = h('input', { readonly: true, value: full, 'aria-label': 'Kirkens lenke' });
-  var melding = 'Hei!\n\nHer er lenken der dere selv oppdaterer den praktiske informasjonen på ' + D.navn + ' sin side (parkering, toalett, nøkler, kontaktperson og lignende):\n\n' + full + '\n\nEndringene publiseres med en gang. Ta vare på lenken, og del den bare med dem som skal kunne endre.\n\nHilsen Danbolt';
+  var melding = 'Hei!\n\nHer er lenken der dere selv oppdaterer den praktiske informasjonen på ' + D.navn + ' sin side (parkering, toalett, nøkler, kontaktperson og lignende):\n\n' + full + '\n\nEndringene publiseres på siden i løpet av natten. Ta vare på lenken, og del den bare med dem som skal kunne endre.\n\nHilsen Danbolt';
   var kopier = function (tekst, knapp) { navigator.clipboard.writeText(tekst).then(function () { knapp.textContent = 'Kopiert'; }, function () { inn.select(); status('Marker og kopier lenken manuelt.'); }); };
   m.append(h('h2', { text: 'Kirkens lenke' }),
     h('p', { text: 'Med denne lenken kan kirken selv endre praktisk informasjon og kontaktperson. De kommer ikke til noe annet.' }),
@@ -482,7 +482,7 @@ function lagre(hva) {
   return api('lagre', { slug: slug, data: D, sha: sha, hva: hva || 'innhold oppdatert' }).then(function (r) {
     sha = r.sha; lenke = r.lenke; panelLenke = r.panelLenke; skitten = false; $('apne').href = r.side;
     var valg = $('velg').selectedOptions[0]; if (valg) valg.textContent = D.navn + (D.skjult ? ' (skjult)' : '');
-    status('Lagret ' + new Date().toLocaleTimeString('nb-NO', { hour: '2-digit', minute: '2-digit' }) + '. Siden er oppdatert om omtrent ett minutt.');
+    status('Lagret ' + new Date().toLocaleTimeString('nb-NO', { hour: '2-digit', minute: '2-digit' }) + '. Publiseres i natt, eller trykk «Publiser nå» når du er ferdig.');
   }).catch(function (f) { status(f.message); throw f; }).finally(function () { $('lagre').disabled = false; });
 }
 function apneKirke(s) {
@@ -494,6 +494,18 @@ function apneKirke(s) {
     try { localStorage.setItem('kirke', s); } catch (e) {}
     status(''); tegn();
   }).catch(function (f) { status(f.message); });
+}
+function publiserNa() {
+  if (skitten && !confirm('Du har endringer som ikke er lagret. Publisere det som allerede er lagret?')) return;
+  $('publiser').disabled = true; status('Publiserer …');
+  api('publiser').then(function (r) { status(r.melding); })
+    .catch(function (f) { status(f.message); })
+    .finally(function () { $('publiser').disabled = false; });
+}
+function visPubliseringsstatus() {
+  api('publiseringsstatus').then(function (r) {
+    if (r.venter && !$('status').textContent) status('Det finnes lagrede endringer som ikke er publisert ennå.');
+  }).catch(function () {});
 }
 function hentListe() {
   return api('liste').then(function (r) {
@@ -519,6 +531,7 @@ $('nyskjema').addEventListener('submit', function (e) {
   }).catch(function (f) { $('nyfeil').textContent = f.message; });
 });
 $('lagre').addEventListener('click', function () { lagre().catch(function () {}); });
+$('publiser').addEventListener('click', publiserNa);
 window.addEventListener('beforeunload', function (e) { if (skitten) e.preventDefault(); });
 
 function start() {
@@ -527,7 +540,7 @@ function start() {
     var sist = ''; try { sist = localStorage.getItem('kirke') || ''; } catch (e) {}
     var forste = kirker.filter(function (k) { return k.slug === sist; })[0] || kirker.filter(function (k) { return !k.kommer; })[0] || kirker[0];
     if (forste) return apneKirke(forste.slug);
-  });
+  }).then(visPubliseringsstatus);
 }
 $('innskjema').addEventListener('submit', function (e) {
   e.preventDefault(); pw = $('passord').value; $('innfeil').textContent = '';
