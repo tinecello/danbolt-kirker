@@ -11,6 +11,13 @@
 
 Alt som lagres, blir en vanlig endring i dette repoet. Netlify bygger da sidene på nytt, og endringen er ute etter omtrent ett minutt. Historikken i GitHub viser hvem som endret hva, og alt kan rulles tilbake.
 
+## Kirkens app
+Kirkens redigeringsside (`/rediger/`) kan legges på hjemskjermen og åpner da som en egen app, rett på riktig kirke.
+- `/api/manifest?k=<kirke>.<nøkkel>` lager app-manifestet for hver kirke (navn, ikon, startadresse med kirkens nøkkel).
+- `rediger/sw.js` lagrer siden, stil og ikoner så appen åpner raskt. Data hentes alltid fra nettet.
+- `rediger/ikon/` har app-ikonene (Danbolt-ringen).
+- Siden husker kirken på enheten, så appen åpner selv om lenken mangler. Lager du ny lenke i admin, må kirken åpne den nye lenken én gang.
+
 ## Filene
 
 - `_data/<kirke>.json` – teknisk innhold (Danbolt)

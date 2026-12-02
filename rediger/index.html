@@ -2,16 +2,22 @@
 <html lang="nb">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Oppdater praktisk informasjon | Danbolt</title>
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#f4f5f3">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Kirken">
+<link rel="apple-touch-icon" href="/rediger/ikon/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/rediger/ikon/ikon-192.png">
 <style>
 body{margin:0;background:#f4f5f3;color:#1d1b17;font-family:'Manrope',sans-serif;font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
 h1,h2{font-family:'Cormorant Garamond',serif;font-weight:300;margin:0;letter-spacing:-.015em}
 p{margin:0;text-wrap:pretty}
-main{max-width:760px;margin:0 auto;padding:56px 24px 140px;display:flex;flex-direction:column;gap:36px}
+main{max-width:760px;margin:0 auto;padding:calc(56px + env(safe-area-inset-top)) calc(24px + env(safe-area-inset-right)) 140px calc(24px + env(safe-area-inset-left));display:flex;flex-direction:column;gap:36px}
 .topp{display:flex;flex-direction:column;gap:14px}
 .merk{font-size:14px;font-weight:600;color:#61554c}
 .dempet{color:#61554c}
@@ -23,11 +29,17 @@ label small{font-weight:400;color:#61554c;font-size:15px}
 input,textarea{font:400 17px 'Manrope',sans-serif;color:#1d1b17;padding:12px 14px;width:100%;box-sizing:border-box}
 textarea{min-height:96px;resize:vertical}
 .rad{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px}
-.linje{position:sticky;bottom:0;background:#f4f5f3;border-top:1px solid #d4d3ce;padding:14px 0;display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}
+.linje{position:sticky;bottom:0;background:#f4f5f3;border-top:1px solid #d4d3ce;padding:14px 0 calc(14px + env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}
 .linje button{font:600 17px 'Manrope',sans-serif;color:#fff;border:0;padding:14px 30px;cursor:pointer}
 .linje button:disabled{opacity:.5;cursor:default}
 .boks{background:#e7e8e5;padding:18px 20px;display:flex;flex-direction:column;gap:6px}
 .boks.feil{background:#f3dcd7}
+.app{background:#fff;border:1px solid #d4d3ce;padding:16px 18px;display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center}
+.app img{width:44px;height:44px;border-radius:10px;flex:none}
+.app div{flex:1 1 220px;display:flex;flex-direction:column;gap:2px;font-size:15px}
+.app button{font:600 15px 'Manrope',sans-serif;color:#fff;background:#61554c;border:0;padding:12px 18px;cursor:pointer}
+.app .lukk{background:none;color:#61554c;padding:8px;font-weight:500}
+@media (display-mode: standalone){.merk{padding-top:4px}}
 [hidden]{display:none!important}
 </style>
 <link rel="stylesheet" href="/stil.css">
@@ -38,6 +50,13 @@ textarea{min-height:96px;resize:vertical}
     <span class="merk">Kirkelydpakken · Danbolt</span>
     <h1 id="tittel">Praktisk informasjon</h1>
     <p class="dempet" id="intro">Henter …</p>
+  </div>
+
+  <div class="app" id="app" hidden>
+    <img src="/rediger/ikon/ikon-192.png" alt="">
+    <div><b>Legg siden på hjemskjermen</b><span class="dempet" id="apptekst">Da åpner den som en egen app, rett på kirken deres.</span></div>
+    <button type="button" id="installer" hidden>Legg til</button>
+    <button type="button" class="lukk" id="applukk" aria-label="Skjul">Ikke nå</button>
   </div>
 
   <div class="boks feil" id="feil" hidden role="alert"><b id="feiltekst"></b><span>Teknisk support: Thorbjørn Danbolt, <a href="tel:+4797721779">977 21 779</a>, <a href="mailto:thorbjorn@danbolt.no">thorbjorn@danbolt.no</a></span></div>
@@ -62,8 +81,12 @@ textarea{min-height:96px;resize:vertical}
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
-  var del = decodeURIComponent(location.hash.slice(1)).split('.');
+  // Kirkens nøkkel kommer fra lenken (#…), fra appen (?k=…) eller fra forrige gang siden ble åpnet.
+  var lagret = ''; try { lagret = localStorage.getItem('kirkelenke') || ''; } catch (e) {}
+  var lenke = decodeURIComponent(location.hash.slice(1)) || new URLSearchParams(location.search).get('k') || lagret;
+  var del = lenke.split('.');
   var slug = del[0], nokkel = del[1];
+  var app = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
   var hode = { 'x-kirke': slug, 'x-nokkel': nokkel };
   var skjema = $('skjema'), felt = [], endret = false;
 
@@ -72,8 +95,38 @@ textarea{min-height:96px;resize:vertical}
 
   if (!slug || !nokkel) return feil('Denne siden åpnes med kirkens egen lenke. Ta kontakt med Danbolt hvis du mangler den.');
 
+  // App: manifest for akkurat denne kirken, og en service worker så appen starter raskt.
+  var m = document.createElement('link'); m.rel = 'manifest'; m.href = '/api/manifest?k=' + encodeURIComponent(slug + '.' + nokkel); document.head.append(m);
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('/rediger/sw.js', { scope: '/rediger/' }).catch(function () {});
+
+  // Tilbud om å legge siden på hjemskjermen (vises ikke når den allerede er åpnet som app).
+  var ventende = null, skjult = false; try { skjult = localStorage.getItem('appskjult') === '1'; } catch (e) {}
+  var ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var mobil = ios || /android|mobile/i.test(navigator.userAgent);
+  function visApp() { if (!app && !skjult && (ventende || ios || mobil)) $('app').hidden = false; }
+  if (ios) $('apptekst').textContent = 'Trykk på Del-knappen i Safari (firkanten med pil opp), og velg «Legg til på Hjem-skjerm».';
+  else if (mobil) $('apptekst').textContent = 'Åpne nettlesermenyen (⋮) og velg «Legg til på startskjermen» eller «Installer app».';
+  window.addEventListener('beforeinstallprompt', function (e) {
+    if (ios) return;
+    e.preventDefault(); ventende = e;
+    $('apptekst').textContent = 'Da åpner den som en egen app, rett på kirken deres.';
+    $('installer').hidden = false; visApp();
+  });
+  $('installer').addEventListener('click', function () {
+    if (!ventende) return; ventende.prompt();
+    ventende.userChoice.then(function () { ventende = null; $('app').hidden = true; });
+  });
+  window.addEventListener('appinstalled', function () { $('app').hidden = true; });
+  $('applukk').addEventListener('click', function () { $('app').hidden = true; try { localStorage.setItem('appskjult', '1'); } catch (e) {} });
+  function nettfeil(e) {
+    return (!navigator.onLine || e instanceof TypeError) ? 'Ingen nettilgang. Koble til internett og prøv igjen.' : (e && e.message);
+  }
+
   fetch('/api/kirke', { headers: hode }).then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.feil); return j; }); }).then(function (j) {
-    document.title = j.navn + ' – oppdater praktisk informasjon';
+    try { localStorage.setItem('kirkelenke', slug + '.' + nokkel); } catch (e) {}
+    document.title = app ? j.navn : j.navn + ' – oppdater praktisk informasjon';
+    var t = document.querySelector('meta[name="apple-mobile-web-app-title"]'); if (t) t.content = j.navn;
+    visApp();
     $('tittel').textContent = j.navn;
     $('intro').innerHTML = '';
     $('intro').append('Her oppdaterer dere den praktiske informasjonen på ', el('a', { href: j.side, target: '_blank', rel: 'noopener' }, 'kirkens side'), '. Siden leses av ansatte, frivillige, begravelsesbyråer, kor og konsertarrangører, og den er åpen for alle. Skriv kort og konkret, og la felt stå tomme hvis de ikke gjelder dere. Endringene publiseres med en gang.');
@@ -91,7 +144,10 @@ textarea{min-height:96px;resize:vertical}
     skjema['k-epost'].value = j.data.kontakt.epost || '';
     if (j.data.oppdatert) $('status').textContent = 'Sist lagret ' + j.data.oppdatert.split('-').reverse().join('.') + '.';
     skjema.hidden = false;
-  }).catch(function (e) { feil(e.message || 'Fikk ikke hentet informasjonen. Prøv igjen om litt.'); });
+  }).catch(function (e) {
+    if (e && /ikke gyldig/.test(e.message)) { try { if (localStorage.getItem('kirkelenke') === slug + '.' + nokkel) localStorage.removeItem('kirkelenke'); } catch (x) {} }
+    feil(nettfeil(e) || 'Fikk ikke hentet informasjonen. Prøv igjen om litt.');
+  });
 
   skjema.addEventListener('input', function () { endret = true; $('status').textContent = 'Endringer er ikke lagret.'; });
   window.addEventListener('beforeunload', function (e) { if (endret) e.preventDefault(); });
@@ -104,7 +160,7 @@ textarea{min-height:96px;resize:vertical}
     fetch('/api/kirke', { method: 'PUT', headers: Object.assign({ 'content-type': 'application/json' }, hode), body: JSON.stringify(ut) })
       .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.feil); return j; }); })
       .then(function () { endret = false; $('status').textContent = 'Lagret. Endringene vises på kirkens side om omtrent ett minutt.'; })
-      .catch(function (f) { $('status').textContent = (f.message || 'Lagringen feilet.') + ' Ingenting er endret på siden.'; })
+      .catch(function (f) { $('status').textContent = (nettfeil(f) || 'Lagringen feilet.') + ' Ingenting er endret på siden.'; })
       .then(function () { $('lagre').disabled = false; });
   });
 })();
