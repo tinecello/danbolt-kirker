@@ -12,6 +12,7 @@
 //   LENKE_HEMMELIGHET  – tilfeldig tekst som kirkenes hemmelige lenker lages av
 import { createHmac, createHash, timingSafeEqual } from 'node:crypto';
 import { FELT, TOM_PRAKTISK, SLUG_RE, sideSti } from '../../_verktoy/felt.mjs';
+import { kortNavn, appFarge } from '../../_verktoy/ikoner.mjs';
 
 const REPO = 'tinecello/danbolt-kirker';
 const env = n => Netlify.env.get(n) || '';
@@ -89,18 +90,18 @@ async function manifest(req) {
   const tek = await lesJson(`_data/${slug}.json`);
   if (!tek || tek.data.kommer || !lik(n, nokkel(slug, tek.data.lenkeversjon))) throw new Feil(404, 'Ukjent kirke.');
   const navn = tek.data.navn;
-  const ikon = (s, formal = 'any') => ({ src: `/rediger/ikon/ikon-${s}.png`, sizes: `${s}x${s}`, type: 'image/png', purpose: formal });
+  const ikon = (s, formal = 'any') => ({ src: `/rediger/ikon/${slug}-${s}.png`, sizes: `${s}x${s}`, type: 'image/png', purpose: formal });
   return new Response(JSON.stringify({
     id: `/rediger/?kirke=${slug}`,
     name: `${navn} – praktisk informasjon`,
-    short_name: navn,
+    short_name: kortNavn(navn),
     description: `Oppdater den praktiske informasjonen på siden til ${navn}.`,
     lang: 'nb',
     start_url: `/rediger/?k=${slug}.${n}`,
     scope: '/rediger/',
     display: 'standalone',
     background_color: '#f4f5f3',
-    theme_color: '#f4f5f3',
+    theme_color: appFarge(tek.data),
     icons: [ikon(192), ikon(512), ikon(512, 'maskable')],
   }), { headers: { 'content-type': 'application/manifest+json; charset=utf-8', 'cache-control': 'no-store' } });
 }

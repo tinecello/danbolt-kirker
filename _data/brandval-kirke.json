@@ -345,7 +345,7 @@
     }
   ],
   "teknisk": {
-    "intro": "Lydanlegget er levert som Kirkelydpakken av Danbolt i 2026. Eksisterende høyttalere og forsterker er videreført og optimalisert i ny lydprosessor.",
+    "intro": "Lydanlegget ble installert i 2026. Eksisterende høyttalere og forsterker er videreført og optimalisert i ny lydprosessor.",
     "kjede": [
       "Mikrofoner / ekstern mikser",
       "Allen & Heath AHM-16 (DSP)",
@@ -427,5 +427,6 @@
       "src": ""
     }
   ],
-  "lenkeversjon": 1
+  "lenkeversjon": 1,
+  "appfarge": "#8a3b2c"
 }

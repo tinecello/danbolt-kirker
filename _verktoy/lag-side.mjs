@@ -168,7 +168,7 @@ export function lagSide(k, pr = {}) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- Generert fra _data/${e(k.slug)}.json. Endre datafilen, ikke denne filen. -->
-<title>${e(k.navn)} – lyd, lys og praktisk informasjon | Danbolt</title>
+<title>${e(k.navn)} – lyd, lys og praktisk informasjon</title>
 <meta name="description" content="Slik bruker du lyd og lys i ${e(k.navn)}, ${e(k.sted)}. Praktisk informasjon for ansatte, frivillige, begravelsesbyråer, kor og konsertarrangører.">
 ${k.publisert && !k.skjult ? '' : '<meta name="robots" content="noindex">'}
 <link rel="canonical" href="https://kirker.danbolt.no/${e(k.slug)}/">
@@ -211,10 +211,10 @@ ${k.publisert && !k.skjult ? '' : '<meta name="robots" content="noindex">'}
   ${gal}
 </main>
 <a class="hjelpknapp" href="#hjelp">Hjelp</a>
-<footer style="border-top:1px solid rgba(29,27,23,.08)">
-  <div class="wrap" style="padding-top:36px;padding-bottom:36px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;font-size:15px;color:#6d665b">
-    <span>Kirkelydpakken fra <a href="https://danbolt.no/">Danbolt</a></span>
-    <a href="https://danbolt.no/personvern/" style="color:#6d665b;text-decoration:underline">Personvern</a>
+<footer class="diskret">
+  <div class="wrap" style="padding-top:28px;padding-bottom:28px;display:flex;flex-wrap:wrap;justify-content:flex-start;gap:8px 24px">
+    <a href="https://danbolt.no/personvern/">Personvern</a>
+    <a href="https://danbolt.no/">danbolt.no</a>
   </div>
 </footer>
 <script>

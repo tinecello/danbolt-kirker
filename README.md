@@ -15,7 +15,8 @@ Alt som lagres, blir en vanlig endring i dette repoet. Netlify bygger da sidene 
 Kirkens redigeringsside (`/rediger/`) kan legges på hjemskjermen og åpner da som en egen app, rett på riktig kirke.
 - `/api/manifest?k=<kirke>.<nøkkel>` lager app-manifestet for hver kirke (navn, ikon, startadresse med kirkens nøkkel).
 - `rediger/sw.js` lagrer siden, stil og ikoner så appen åpner raskt. Data hentes alltid fra nettet.
-- `rediger/ikon/` har app-ikonene (Danbolt-ringen).
+- Hver kirke får sitt eget app-ikon med kirkens navn på egen farge. Ikonene lages ved hver bygging (`_verktoy/ikoner.mjs`, krever `npm install`). Fargen settes med `appfarge` i kirkens datafil.
+- `rediger/ikon/ikon-*.png` er reserveikonet (Danbolt-ringen) hvis kirkens ikon mangler.
 - Siden husker kirken på enheten, så appen åpner selv om lenken mangler. Lager du ny lenke i admin, må kirken åpne den nye lenken én gang.
 
 ## Filene

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Oppdater praktisk informasjon | Danbolt</title>
+<title>Oppdater praktisk informasjon</title>
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#f4f5f3">
@@ -47,13 +47,13 @@ textarea{min-height:96px;resize:vertical}
 <body>
 <main>
   <div class="topp">
-    <span class="merk">Kirkelydpakken · Danbolt</span>
+    <span class="merk">Praktisk informasjon</span>
     <h1 id="tittel">Praktisk informasjon</h1>
     <p class="dempet" id="intro">Henter …</p>
   </div>
 
   <div class="app" id="app" hidden>
-    <img src="/rediger/ikon/ikon-192.png" alt="">
+    <img id="appikon" src="/rediger/ikon/ikon-192.png" alt="">
     <div><b>Legg siden på hjemskjermen</b><span class="dempet" id="apptekst">Da åpner den som en egen app, rett på kirken deres.</span></div>
     <button type="button" id="installer" hidden>Legg til</button>
     <button type="button" class="lukk" id="applukk" aria-label="Skjul">Ikke nå</button>
@@ -95,6 +95,13 @@ textarea{min-height:96px;resize:vertical}
 
   if (!slug || !nokkel) return feil('Denne siden åpnes med kirkens egen lenke. Ta kontakt med Danbolt hvis du mangler den.');
 
+  // Kirkens eget app-ikon (navnet på egen farge).
+  var ikon = '/rediger/ikon/' + slug + '-';
+  document.querySelector('link[rel="apple-touch-icon"]').href = ikon + '180.png';
+  document.querySelector('link[rel="icon"]').href = ikon + '192.png';
+  $('appikon').src = ikon + '192.png';
+  $('appikon').onerror = function () { this.onerror = null; this.src = '/rediger/ikon/ikon-192.png'; };
+
   // App: manifest for akkurat denne kirken, og en service worker så appen starter raskt.
   var m = document.createElement('link'); m.rel = 'manifest'; m.href = '/api/manifest?k=' + encodeURIComponent(slug + '.' + nokkel); document.head.append(m);
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('/rediger/sw.js', { scope: '/rediger/' }).catch(function () {});
@@ -125,7 +132,7 @@ textarea{min-height:96px;resize:vertical}
   fetch('/api/kirke', { headers: hode }).then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.feil); return j; }); }).then(function (j) {
     try { localStorage.setItem('kirkelenke', slug + '.' + nokkel); } catch (e) {}
     document.title = app ? j.navn : j.navn + ' – oppdater praktisk informasjon';
-    var t = document.querySelector('meta[name="apple-mobile-web-app-title"]'); if (t) t.content = j.navn;
+    var t = document.querySelector('meta[name="apple-mobile-web-app-title"]'); if (t) t.content = j.navn.replace(/\s+kirke$/i, '');
     visApp();
     $('tittel').textContent = j.navn;
     $('intro').innerHTML = '';

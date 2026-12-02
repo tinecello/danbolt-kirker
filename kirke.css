@@ -112,3 +112,6 @@ nav a:hover{color:#a8432a;border-color:#a8432a}
 .snarvei{font-size:15px;order:3}
 .snarvei a{text-decoration:underline;text-underline-offset:.25em}
 iframe.vid{border:0}
+footer.diskret,footer.diskret .portal-footer{background:none!important;font-size:13px}
+footer.diskret a{color:#8a8274!important;text-decoration:none}
+footer.diskret a:hover{text-decoration:underline}

@@ -1,6 +1,6 @@
 // Service worker for kirkens redigeringsapp (/rediger/).
 // Skallet (siden, stil, fonter, ikoner) lagres så appen åpner raskt. Data hentes alltid fra nettet.
-const LAGER = 'kirke-app-v1';
+const LAGER = 'kirke-app-v2';
 const SKALL = ['/rediger/', '/stil.css', '/rediger/ikon/ikon-192.png', '/rediger/ikon/apple-touch-icon.png'];
 
 self.addEventListener('install', e => {

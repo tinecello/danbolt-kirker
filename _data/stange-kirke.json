@@ -280,7 +280,7 @@
     }
   ],
   "teknisk": {
-    "intro": "Lydanlegget er levert som Kirkelydpakken av Danbolt.",
+    "intro": "",
     "kjede": [
       "Mikrofoner / ekstern mikser",
       "Allen & Heath AHM-16 (DSP)",
@@ -348,5 +348,6 @@
   },
   "galleri": [],
   "paForsiden": true,
-  "fakta": ""
+  "fakta": "",
+  "appfarge": "#2f5d50"
 }
