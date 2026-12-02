@@ -30,3 +30,17 @@ export const sideSti = (k, hemmelighet) => k.skjult
   : `/${k.slug}/`;
 
 export const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+
+// App-ikon: kirkens navn uten «kirke», og kirkens farge. Brukes av byggingen og app-manifestet.
+// Dempede farger som skiller seg godt fra hverandre. Kan overstyres med "appfarge" i kirkens datafil.
+const FARGER = ['#8a3b2c', '#2f5d50', '#34507f', '#6b4479', '#8a6413', '#3f5a63', '#7d2f48', '#2b6c78', '#5b6b2c', '#5c4a3d'];
+
+export const kortNavn = navn => String(navn).replace(/\s+kirke$/i, '').trim() || String(navn);
+
+export function appFarge(k) {
+  if (/^#[0-9a-f]{6}$/i.test(k.appfarge || '')) return k.appfarge;
+  let h = 0;
+  for (const c of k.slug) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+  return FARGER[h % FARGER.length];
+}
+

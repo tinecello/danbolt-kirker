@@ -459,9 +459,12 @@ function faneTekst(m) {
 
 function faneLenke(m) {
   var full = location.origin + lenke, inn = h('input', { readonly: true, value: full, 'aria-label': 'Kirkens lenke' });
-  var melding = 'Hei!\n\nHer er lenken der dere selv oppdaterer den praktiske informasjonen på ' + D.navn + ' sin side (parkering, toalett, nøkler, kontaktperson og lignende):\n\n' + full + '\n\nEndringene publiseres med en gang. Ta vare på lenken, og del den bare med dem som skal kunne endre.\n\nHilsen Danbolt';
+  var melding = 'Hei!\n\nHer er lenken der dere selv oppdaterer den praktiske informasjonen på ' + D.navn + ' sin side (parkering, toalett, nøkler, kontaktperson og lignende):\n\n' + full + '\n\nEndringene publiseres med en gang. Ta vare på lenken, og del den bare med dem som skal kunne endre.\n\nTips: Åpne lenken på mobilen og legg siden til på hjemskjermen. Da får dere en egen app for kirken som åpner rett på riktig sted.\n\nHilsen Danbolt';
   var kopier = function (tekst, knapp) { navigator.clipboard.writeText(tekst).then(function () { knapp.textContent = 'Kopiert'; }, function () { inn.select(); status('Marker og kopier lenken manuelt.'); }); };
+  var ik = h('img', { src: '/rediger/ikon/' + D.slug + '-192.png', alt: 'App-ikon for ' + D.navn, style: 'width:72px;height:72px;border-radius:16px;flex:none' });
+  ik.onerror = function () { ik.replaceWith(h('span', { class: 'a-dempet', text: 'App-ikonet lages ved neste publisering.' })); };
   m.append(h('h2', { text: 'Kirkens lenke' }),
+    h('div', { class: 'a-flex' }, ik, h('p', { class: 'a-dempet', style: 'flex:1 1 200px', text: 'Slik ser kirkens app ut på hjemskjermen. Fargen kan endres med «appfarge» i kirkens datafil.' })),
     h('p', { text: 'Med denne lenken kan kirken selv endre praktisk informasjon og kontaktperson. De kommer ikke til noe annet.' }),
     inn,
     h('div', { class: 'a-flex' },

@@ -2,6 +2,7 @@
 // så Netlify bygger siden på nytt og historikken tar vare på alt som er endret.
 //
 //   /api/kirke  – kirken selv: leser og lagrer bare _data/<slug>.praktisk.json
+//   /api/manifest – app-manifest for kirkens redigeringsside (legg til på hjemskjermen)
 //   /api/panel  – egen lenke per kirke: laster bare opp skjermbildet av styringspanelet
 //   /api/admin  – Danbolt: teknisk innhold, bilder, nye kirker
 //
@@ -10,7 +11,7 @@
 //   ADMIN_PASSORD      – passordet til /admin/
 //   LENKE_HEMMELIGHET  – tilfeldig tekst som kirkenes hemmelige lenker lages av
 import { createHmac, createHash, timingSafeEqual } from 'node:crypto';
-import { FELT, TOM_PRAKTISK, SLUG_RE, sideSti } from '../../_verktoy/felt.mjs';
+import { FELT, TOM_PRAKTISK, SLUG_RE, sideSti, kortNavn, appFarge } from '../../_verktoy/felt.mjs';
 
 const REPO = 'tinecello/danbolt-kirker';
 const env = n => Netlify.env.get(n) || '';
@@ -78,6 +79,31 @@ const erJpeg = b64 => {
   if (!b64.startsWith('/9j/')) throw new Feil(400, 'Bildet må være JPEG.');
   if (b64.length > 5_500_000) throw new Feil(413, 'Bildet er for stort.');
 };
+
+// ---------- /api/manifest ----------
+// Gjør kirkens redigeringsside til en app på hjemskjermen. Manifestet lages per kirke,
+// slik at appen åpner rett på riktig kirke med kirkens egen nøkkel.
+async function manifest(req) {
+  const [slug, n] = (new URL(req.url).searchParams.get('k') || '').split('.');
+  if (!SLUG_RE.test(slug || '') || !n) throw new Feil(404, 'Ukjent kirke.');
+  const tek = await lesJson(`_data/${slug}.json`);
+  if (!tek || tek.data.kommer || !lik(n, nokkel(slug, tek.data.lenkeversjon))) throw new Feil(404, 'Ukjent kirke.');
+  const navn = tek.data.navn;
+  const ikon = (s, formal = 'any') => ({ src: `/rediger/ikon/${slug}-${s}.png`, sizes: `${s}x${s}`, type: 'image/png', purpose: formal });
+  return new Response(JSON.stringify({
+    id: `/rediger/?kirke=${slug}`,
+    name: `${navn} – praktisk informasjon`,
+    short_name: kortNavn(navn),
+    description: `Oppdater den praktiske informasjonen på siden til ${navn}.`,
+    lang: 'nb',
+    start_url: `/rediger/?k=${slug}.${n}`,
+    scope: '/rediger/',
+    display: 'standalone',
+    background_color: '#f4f5f3',
+    theme_color: appFarge(tek.data),
+    icons: [ikon(192), ikon(512), ikon(512, 'maskable')],
+  }), { headers: { 'content-type': 'application/manifest+json; charset=utf-8', 'cache-control': 'no-store' } });
+}
 
 // ---------- /api/panel ----------
 async function panel(req) {
@@ -259,7 +285,7 @@ async function admin(req) {
 export default async (req) => {
   try {
     const sti = new URL(req.url).pathname;
-    return sti === '/api/kirke' ? await kirke(req) : sti === '/api/panel' ? await panel(req) : await admin(req);
+    return sti === '/api/kirke' ? await kirke(req) : sti === '/api/panel' ? await panel(req) : sti === '/api/manifest' ? await manifest(req) : await admin(req);
   } catch (f) {
     if (f instanceof Feil) return svar({ feil: f.message }, f.status);
     console.error(f);
@@ -267,4 +293,4 @@ export default async (req) => {
   }
 };
 
-export const config = { path: ['/api/kirke', '/api/panel', '/api/admin'] };
+export const config = { path: ['/api/kirke', '/api/panel', '/api/manifest', '/api/admin'] };

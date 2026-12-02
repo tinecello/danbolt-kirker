@@ -5,6 +5,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { lagSide } from './lag-side.mjs';
 import { SLUG_RE, TOM_PRAKTISK, sideSti } from './felt.mjs';
+import { lagIkoner } from './ikoner.mjs';
 
 const rot = join(dirname(fileURLToPath(import.meta.url)), '..');
 const ut = join(rot, '_site');
@@ -29,6 +30,7 @@ const kirker = readdirSync(join(rot, '_data'))
 
 for (const { k, pr } of kirker) {
   if (k.kommer) continue; // står på forsiden som «Side kommer», har ingen egen side ennå
+  await lagIkoner(k, ut); // app-ikon for kirkens redigeringsapp (også for skjulte kirker)
   // Skjult kirke: ikke på forsiden, bare en forhåndsvisning for dem som har lenken fra admin.
   if (k.skjult && !hemmelighet) { console.log(`${k.navn}: skjult, forhåndsvisning bygges bare hos Netlify.`); continue; }
   const mappe = join(ut, sideSti(k, hemmelighet));
@@ -44,19 +46,18 @@ const rader = synlige.map(({ k }) => k.kommer || k.skjult
   : `<a class="kirke church-row" href="/${e(k.slug)}/" data-sok="${e((k.navn + ' ' + (k.sted || '')).toLowerCase().trim())}"><span><strong>${e(k.navn)}</strong><small>${e(k.sted)}</small></span><span class="row-action">Åpne veiledningen <span aria-hidden="true">→</span></span></a>`).join('');
 const underArbeid = synlige.some(({ k }) => k.kommer || k.skjult || !k.publisert);
 
-writeFileSync(join(ut, 'index.html'), `<!doctype html><html lang="nb"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kirker med Kirkelydpakken | Danbolt</title><meta name="description" content="Finn kirken og brukerveiledningen for lyd, lys og praktisk informasjon."><link rel="canonical" href="https://kirker.danbolt.no/"><meta name="theme-color" content="#25211f"><link rel="stylesheet" href="/stil.css"></head><body>
-<header><div style="display:flex;align-items:center;justify-content:space-between;gap:24px;margin:auto"><a class="brand" href="https://danbolt.no/"><img src="/danbolt-rom-logo.png" alt="Danbolt"><small>LYDTEKNIKK FOR KIRKEROM</small></a><a href="https://danbolt.no/">Til danbolt.no</a></div></header>
+writeFileSync(join(ut, 'index.html'), `<!doctype html><html lang="nb"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kirkene – lyd, lys og praktisk informasjon</title><meta name="description" content="Finn kirken og brukerveiledningen for lyd, lys og praktisk informasjon."><link rel="canonical" href="https://kirker.danbolt.no/"><meta name="theme-color" content="#25211f"><link rel="stylesheet" href="/stil.css"></head><body>
 <main class="portal"><div class="portal-intro"><h1>Finn kirken.<br><em>Finn veiledningen.</em></h1><p>Brukerveiledning for prest, kirketjener, begravelsesbyrå, kor og konsertarrangør. Velg kirke for å finne informasjon om lyd, lys og praktiske forhold.</p></div>
 <label class="church-search"><span>Søk etter kirke eller sted</span><input id="sok" type="search" placeholder="Skriv kirkenavn eller sted" autocomplete="off" aria-controls="kirkene"></label>
 <div id="kirkene" class="church-list">${rader}<p id="ingen" class="portal-empty" role="status" hidden>Ingen kirker passer søket. Prøv et annet kirkenavn eller sted.</p></div>${underArbeid ? '<p class="portal-note">Sidene er under arbeid. Veiledninger og praktisk informasjon fylles ut fortløpende.</p>' : ''}</main>
-<footer><div class="portal-footer"><span>Kirkelydpakken fra <a href="https://danbolt.no/">Danbolt</a></span><a href="https://danbolt.no/personvern/">Personvern</a></div></footer><script>
+<footer class="diskret"><div class="portal-footer"><a href="https://danbolt.no/personvern/">Personvern</a><a href="https://danbolt.no/">danbolt.no</a></div></footer><script>
 var sok=document.getElementById('sok'),kirker=document.querySelectorAll('.kirke'),ingen=document.getElementById('ingen');
 sok.addEventListener('input',function(){var q=sok.value.trim().toLowerCase(),n=0;kirker.forEach(function(k){var v=!q||k.dataset.sok.indexOf(q)>-1;k.style.display=v?'':'none';if(v)n++;});ingen.hidden=n>0;});
 </script></body></html>
 `);
 
 // Statiske filer.
-for (const f of ['stil.css', 'kirke.css', 'fonter', 'bilder', 'danbolt-rom-logo.png', 'robots.txt', 'rediger', 'admin', 'panel']) {
+for (const f of ['stil.css', 'kirke.css', 'fonter', 'bilder', 'robots.txt', 'rediger', 'admin', 'panel']) {
   if (existsSync(join(rot, f))) cpSync(join(rot, f), join(ut, f), { recursive: true });
 }
 

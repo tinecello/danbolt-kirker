@@ -19,3 +19,8 @@ body{margin:0}a{text-decoration:none}.brand img{filter:grayscale(1) brightness(0
 .church-intro .etikett{display:block!important;order:1;color:#61554c;font-size:14px;letter-spacing:0;text-transform:none}.church-intro h1{order:0}.church-intro .ingress{order:2}.kkort .etikett{display:block!important;color:#e0dbd4;font-size:14px;letter-spacing:0;text-transform:none}
 
 .brand small{font-size:11px}
+
+/* Diskret bunnlinje: siden skal ikke virke som markedsføring */
+footer.diskret,footer.diskret .portal-footer{background:none!important;font-size:13px;justify-content:flex-start;gap:8px 24px}
+footer.diskret a{color:#8a8274!important;text-decoration:none}
+footer.diskret a:hover{text-decoration:underline}

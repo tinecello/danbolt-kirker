@@ -2,5 +2,6 @@
   "slug": "romedal-kirke",
   "navn": "Romedal kirke",
   "sted": "Stange",
-  "kommer": true
+  "kommer": true,
+  "appfarge": "#8a6413"
 }

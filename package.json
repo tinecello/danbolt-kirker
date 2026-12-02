@@ -1,0 +1,8 @@
+{
+  "name": "danbolt-kirker",
+  "private": true,
+  "description": "kirker.danbolt.no – bygges med node _verktoy/bygg.mjs",
+  "dependencies": {
+    "@resvg/resvg-js": "^2.6.2"
+  }
+}
