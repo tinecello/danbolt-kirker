@@ -9,19 +9,10 @@ const her = dirname(fileURLToPath(import.meta.url));
 const FONT = join(her, 'ikonfont.ttf');
 const BREDDER = JSON.parse(readFileSync(join(her, 'ikonfont-bredder.json'), 'utf8'));
 
-// Dempede farger som skiller seg godt fra hverandre. Kan overstyres med "appfarge" i kirkens datafil.
-const FARGER = ['#8a3b2c', '#2f5d50', '#34507f', '#6b4479', '#8a6413', '#3f5a63', '#7d2f48', '#2b6c78', '#5b6b2c', '#5c4a3d'];
+import { kortNavn, appFarge } from './felt.mjs';
+export { kortNavn, appFarge };
+
 const e = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-
-export const kortNavn = navn => String(navn).replace(/\s+kirke$/i, '').trim() || String(navn);
-
-export function appFarge(k) {
-  if (/^#[0-9a-f]{6}$/i.test(k.appfarge || '')) return k.appfarge;
-  let h = 0;
-  for (const c of k.slug) h = (h * 31 + c.charCodeAt(0)) >>> 0;
-  return FARGER[h % FARGER.length];
-}
-
 const bredde = t => [...t].reduce((s, c) => s + (BREDDER[c] ?? 0.62), 0);
 
 // Navnet i én eller to linjer, så stort som det får plass innenfor den trygge sonen.

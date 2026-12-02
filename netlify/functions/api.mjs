@@ -11,8 +11,7 @@
 //   ADMIN_PASSORD      – passordet til /admin/
 //   LENKE_HEMMELIGHET  – tilfeldig tekst som kirkenes hemmelige lenker lages av
 import { createHmac, createHash, timingSafeEqual } from 'node:crypto';
-import { FELT, TOM_PRAKTISK, SLUG_RE, sideSti } from '../../_verktoy/felt.mjs';
-import { kortNavn, appFarge } from '../../_verktoy/ikoner.mjs';
+import { FELT, TOM_PRAKTISK, SLUG_RE, sideSti, kortNavn, appFarge } from '../../_verktoy/felt.mjs';
 
 const REPO = 'tinecello/danbolt-kirker';
 const env = n => Netlify.env.get(n) || '';
