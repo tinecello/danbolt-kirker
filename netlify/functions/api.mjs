@@ -144,7 +144,7 @@ async function kirke(req) {
   delete naa.oppdatertAv;
 
   if (req.method === 'GET') {
-    return svar({ navn: tek.data.navn, sted: tek.data.sted || '', side: side(tek.data), felt: FELT, data: naa });
+    return svar({ navn: tek.data.navn, sted: tek.data.sted || '', side: side(tek.data), farge: appFarge(tek.data), felt: FELT, data: naa });
   }
   if (req.method === 'PUT') {
     const inn = await req.json().catch(() => ({}));
