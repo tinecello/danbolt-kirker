@@ -1,7 +1,7 @@
 {
   "felt": {
     "parkering": "",
-    "nokkel": "",
+    "nokkel": "At",
     "universell": "",
     "lasting": "",
     "toalett": "",
@@ -19,5 +19,5 @@
     "telefon": "",
     "epost": ""
   },
-  "oppdatert": ""
+  "oppdatert": "2026-12-02"
 }
