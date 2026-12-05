@@ -204,19 +204,25 @@
         "id": "panel",
         "kat": "lyd",
         "navn": "Styringspanel",
-        "tekst": ""
+        "tekst": "",
+        "x": 45.6,
+        "y": 37.8
       },
       {
         "id": "skap",
         "kat": "lyd",
         "navn": "Teknisk skap",
-        "tekst": ""
+        "tekst": "",
+        "x": 38.9,
+        "y": 35.7
       },
       {
         "id": "lesepult",
         "kat": "lyd",
         "navn": "Lesepult med mikrofon",
-        "tekst": ""
+        "tekst": "",
+        "x": 64,
+        "y": 33.2
       },
       {
         "id": "orgel",
