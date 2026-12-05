@@ -195,8 +195,8 @@
     ]
   },
   "plan": {
-    "w": 30,
-    "h": 36,
+    "w": 100,
+    "h": 120,
     "rom": [],
     "etiketter": [],
     "punkter": [
@@ -254,7 +254,11 @@
         "navn": "Nødutganger",
         "tekst": ""
       }
-    ]
+    ],
+    "bilde": {
+      "src": "/bilder/stange-kirke/plantegning.svg",
+      "tekst": "Plantegning av Stange kirke"
+    }
   },
   "lys": {
     "tekst": "",

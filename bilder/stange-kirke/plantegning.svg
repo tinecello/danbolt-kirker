@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 120" font-family="Manrope, Helvetica, Arial, sans-serif">
+<title>Plantegning av Stange kirke</title>
+<path d="M44 6H70V37H78V96H64V107H50V96H36V77H8V46H36V37H28V13H44Z" fill="#fff" stroke="#25211f" stroke-width=".5" stroke-linejoin="miter"/>
+<g stroke="#25211f" stroke-width=".5" fill="none" stroke-linecap="square">
+<path d="M44 13V21M44 27V37"/>
+<path d="M36 46V52M36 71V77"/>
+</g>
+<g stroke="#25211f" stroke-width=".3" fill="none">
+<path d="M44 37H50M64 37H70"/>
+<path d="M36 52V71" stroke-dasharray="1 1"/>
+</g>
+<g stroke="#c4c1b9" stroke-width=".45" fill="none"><path d="M40 43.0L54 43.0"/><path d="M60 43.0L74 43.0"/><path d="M40 46.2L54 46.2"/><path d="M60 46.2L74 46.2"/><path d="M40 49.4L54 49.4"/><path d="M60 49.4L74 49.4"/><path d="M40 52.6L54 52.6"/><path d="M60 52.6L74 52.6"/><path d="M40 55.8L54 55.8"/><path d="M60 55.8L74 55.8"/><path d="M40 59.0L54 59.0"/><path d="M60 59.0L74 59.0"/><path d="M40 62.2L54 62.2"/><path d="M60 62.2L74 62.2"/><path d="M40 65.4L54 65.4"/><path d="M60 65.4L74 65.4"/><path d="M40 68.6L54 68.6"/><path d="M60 68.6L74 68.6"/><path d="M40 71.8L54 71.8"/><path d="M60 71.8L74 71.8"/><path d="M40 75.0L54 75.0"/><path d="M60 75.0L74 75.0"/><path d="M40 78.2L54 78.2"/><path d="M60 78.2L74 78.2"/><path d="M40 81.4L54 81.4"/><path d="M60 81.4L74 81.4"/><path d="M40 84.6L54 84.6"/><path d="M60 84.6L74 84.6"/><path d="M40 87.8L54 87.8"/><path d="M60 87.8L74 87.8"/><path d="M12.0 49L12.0 58"/><path d="M12.0 66L12.0 74"/><path d="M15.0 49L15.0 58"/><path d="M15.0 66L15.0 74"/><path d="M18.0 49L18.0 58"/><path d="M18.0 66L18.0 74"/><path d="M21.0 49L21.0 58"/><path d="M21.0 66L21.0 74"/><path d="M24.0 49L24.0 58"/><path d="M24.0 66L24.0 74"/><path d="M27.0 49L27.0 58"/><path d="M27.0 66L27.0 74"/><path d="M30.0 49L30.0 58"/><path d="M30.0 66L30.0 74"/></g>
+<rect x="51" y="10" width="12" height="4" fill="#e7e8e5" stroke="#25211f" stroke-width=".3"/>
+<path d="M47 19Q57 25 67 19" fill="none" stroke="#25211f" stroke-width=".3"/>
+<g fill="#61554c" font-size="2" font-weight="600" letter-spacing=".25" text-anchor="middle">
+<text x="57" y="31">KOR</text>
+<text x="36" y="26" font-size="1.7">SAKRISTI</text>
+<text x="57" y="41.5">SKIP</text>
+<text x="22" y="61">NYKIRKEN</text>
+<text x="22" y="64.3" font-size="1.4" font-weight="500" letter-spacing="0">Korsarm fra 1703</text>
+<text x="57" y="103">VÅPENHUS</text>
+<text x="57" y="117">▲ HOVEDINNGANG</text>
+<text x="57" y="12.8" font-size="1.4" font-weight="500">ALTER</text>
+</g>
+<g>
+<rect x="4" y="85" width="29" height="19" fill="#fff" stroke="#25211f" stroke-width=".4" stroke-dasharray="1.2 1"/>
+<rect x="10.5" y="90" width="16" height="6" fill="#e7e8e5" stroke="#25211f" stroke-width=".3"/>
+<g fill="#61554c" text-anchor="middle" font-weight="600" letter-spacing=".25">
+<text x="18.5" y="83" font-size="2">GALLERI</text>
+<text x="18.5" y="93.7" font-size="1.7">ORGEL</text>
+<text x="18.5" y="88.2" font-size="1.4" font-weight="500" letter-spacing="0">Over inngangen</text>
+</g></g>
+</svg>
