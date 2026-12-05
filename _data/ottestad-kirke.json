@@ -29,7 +29,8 @@
           "tips": "Hvor nær mikrofonen du bør være, avhenger av hvor kraftig stemme du har.",
           "bilde": {
             "src": "",
-            "tekst": "Taler ved lesepulten"
+            "tekst": "Taler ved lesepulten",
+            "skjul": true
           }
         }
       ],
