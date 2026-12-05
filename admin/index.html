@@ -267,6 +267,8 @@ function tegn() {
   }
   if (D.skjult) m.append(h('div', { class: 'a-hint a-flex' }, h('span', { style: 'flex:1 1 220px', text: D.paForsiden ? 'Denne kirken er skjult. På forsiden står den som «Side kommer», og bare du ser siden via «Se siden».' : 'Denne kirken er skjult. Den vises ikke på forsiden, og bare du ser den via «Se siden».' }),
     h('button', { type: 'button', text: 'Gjør synlig', on: { click: function () { if (!confirm('Kirkens side blir åpen for alle. Fortsette?')) return; delete D.skjult; delete D.paForsiden; lagre('gjort synlig').then(tegn, function () { D.skjult = true; }); } } })));
+  else m.append(h('div', { class: 'a-flex', style: 'margin:0 0 1rem' }, h('span', { class: 'a-dempet', style: 'flex:1 1 220px', text: 'Denne kirken er synlig for alle.' }),
+    h('button', { type: 'button', text: 'Skjul siden', on: { click: function () { if (!confirm('Siden blir skjult for alle andre. Du ser den fortsatt via «Se siden». Fortsette?')) return; D.skjult = true; lagre('skjult').then(tegn, function () { delete D.skjult; }); } } })));
   ({ bilder: faneBilder, plan: fanePlan, panel: fanePanel, tekst: faneTekst, lenke: faneLenke })[fane](m);
   window.scrollTo(0, y);
 }
