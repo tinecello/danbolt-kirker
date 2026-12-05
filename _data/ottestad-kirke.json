@@ -2,7 +2,7 @@
   "slug": "ottestad-kirke",
   "navn": "Ottestad kirke",
   "sted": "Stange",
-  "fakta": "",
+  "fakta": "Korskirke fra 1731 · 350 plasser",
   "skjult": true,
   "publisert": false,
   "lenkeversjon": 1,
@@ -53,7 +53,8 @@
           "tips": "Nå går lyden fra mikseren ut i kirkens høyttalere. Alle ekstra mikrofoner og instrumenter kobles til mikseren.",
           "bilde": {
             "src": "",
-            "tekst": "Feideren «Ekstern mikser» på skjermen"
+            "tekst": "Feideren «Ekstern mikser» på skjermen",
+            "skjul": true
           }
         },
         {
@@ -83,7 +84,8 @@
           "tips": "Sangermonitoren gjengir sangmikrofonene i det faste oppsettet, både de håndholdte og de kablede.",
           "bilde": {
             "src": "",
-            "tekst": "Knappen «Sangermonitor» på skjermen"
+            "tekst": "Knappen «Sangermonitor» på skjermen",
+            "skjul": true
           }
         },
         {
@@ -91,14 +93,16 @@
           "tips": "Se «Konsert med egen lydtekniker».",
           "bilde": {
             "src": "",
-            "tekst": "Kor med mikrofoner"
+            "tekst": "Kor med mikrofoner",
+            "skjul": true
           }
         },
         {
           "tekst": "Juster med feiderne på styringspanelet.",
           "bilde": {
             "src": "",
-            "tekst": "Feiderne på skjermen"
+            "tekst": "Feiderne på skjermen",
+            "skjul": true
           }
         }
       ],
@@ -119,7 +123,8 @@
     },
     "bilde": {
       "src": "",
-      "tekst": "Foto av styringspanelet"
+      "tekst": "Foto av styringspanelet",
+      "skjul": true
     },
     "programmer": [],
     "skyvere": [
@@ -220,6 +225,12 @@
         "id": "lesepult",
         "kat": "lyd",
         "navn": "Lesepult med mikrofon",
+        "tekst": ""
+      },
+      {
+        "id": "orgel",
+        "kat": "lyd",
+        "navn": "Galleri med orgel",
         "tekst": ""
       },
       {
@@ -344,10 +355,25 @@
     ],
     "bilde": {
       "src": "",
-      "tekst": "Teknisk utstyr"
+      "tekst": "Teknisk utstyr",
+      "skjul": true
     }
   },
-  "galleri": [],
+  "galleri": [
+    {
+      "src": "",
+      "tekst": "Ekstra bilde"
+    },
+    {
+      "src": "",
+      "tekst": "Ekstra bilde"
+    },
+    {
+      "video": true,
+      "tittel": "Ekstra video",
+      "src": ""
+    }
+  ],
   "paForsiden": true,
   "appfarge": "#34507f"
 }
