@@ -189,7 +189,7 @@ ${k.publisert && !k.skjult ? '' : '<meta name="robots" content="noindex">'}
   ${k.skjult ? '<p class="draft-notice">Forhåndsvisning. Denne siden er ikke publisert ennå.</p>' : k.publisert ? '' : '<p class="draft-notice">Denne veiledningen er under arbeid. Enkelte bilder og opplysninger mangler.</p>'}
   <section class="church-intro" style="padding-top:56px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:36px;align-items:end">
     <div style="display:flex;flex-direction:column;gap:16px">
-      <span class="etikett">${e(k.sted)} · ${e(k.fakta)}</span>
+      <span class="etikett">${e(k.sted)}${k.fakta ? ` · ${e(k.fakta)}` : ``}</span>
       <h1 style="font-size:clamp(54px,7.5vw,104px);line-height:.92;letter-spacing:-.03em">${e(k.navn)}</h1>
       <p class="ingress">${e(k.ingress)}</p>
       ${tekHtml ? '<p class="snarvei"><a href="#teknisk">Lydtekniker? Gå rett til teknisk informasjon →</a></p>' : ''}
