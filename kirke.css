@@ -14,7 +14,8 @@ p{margin:0;text-wrap:pretty}
 .etikett.lys{color:#e0a27f}
 .ingress{font-size:19px;color:#4a453c}
 .blokk{display:flex;flex-direction:column;gap:20px}
-.to{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:32px;align-items:start}
+.to{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:32px;align-items:start;container-type:inline-size}
+@container (max-width:831px){#teknisk .foto{order:-1}}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px}
 .kort{background:#ebe5d9;border-radius:10px;padding:22px;display:flex;flex-direction:column;gap:8px}
 .kort b{font-size:18px;font-weight:600}

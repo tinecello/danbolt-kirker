@@ -350,7 +350,7 @@
       "Mikrofoner / ekstern mikser",
       "Allen & Heath AHM-16 (DSP)",
       "IHOS forsterker",
-      "BOSE front · Martin Audio bak · Teleslynge"
+      "BOSE front · Martin Audio bak"
     ],
     "spesifikasjoner": [
       [
@@ -358,52 +358,16 @@
         "Allen & Heath AHM-16"
       ],
       [
-        "Betjening",
-        "Styringspanel med berøringsskjerm i koret, på høyre side"
-      ],
-      [
-        "Teknisk skap",
-        "I koret, på høyre side: lydprosessor, høyttalerforsterker, teleslyngeforsterker og trådløse mottakere"
-      ],
-      [
-        "Skjermbilder",
-        "Ett. Ingen programvalg. Tilleggskoblinger går via ekstern mikser."
-      ],
-      [
         "Forsterker",
         "IHOS – Intelligent Audio · eksisterende"
       ],
       [
         "Høyttalere front",
-        "BOSE søyler · eksisterende, optimalisert i DSP"
+        "BOSE søyler · eksisterende"
       ],
       [
         "Høyttalere bak",
-        "Martin Audio · eksisterende, tidsforsinket"
-      ],
-      [
-        "Trådløst",
-        "Sennheiser · 2 hodebøyler + 1 solistmikrofon"
-      ],
-      [
-        "Teleslynge",
-        "Ampetronic C7 · alltid aktiv"
-      ],
-      [
-        "Ekstern inngang",
-        "2 × XLR linjenivå (V/H)"
-      ],
-      [
-        "Mikrofoninnganger",
-        ""
-      ],
-      [
-        "Måling",
-        "STI taletydelighet målt 6 steder i kirkerommet"
-      ],
-      [
-        "Dokumentasjon",
-        ""
+        "Martin Audio · eksisterende"
       ]
     ],
     "bilde": {

@@ -310,55 +310,15 @@
     "spesifikasjoner": [
       [
         "Lydprosessor (DSP)",
-        "Allen & Heath AHM-16 · 8 inn / 8 ut"
-      ],
-      [
-        "Betjening",
-        "Styringspanel med berøringsskjerm"
-      ],
-      [
-        "Skjermbilder",
-        "Ett. Ingen programvalg. Tilleggskoblinger går via ekstern mikser."
+        "Allen & Heath AHM-16"
       ],
       [
         "Forsterker",
-        "Fohhn MA-4.600 · 4 kanaler med høyttaler-DSP"
+        "Fohhn MA-4.600"
       ],
       [
         "Høyttalere",
-        "2 × Fohhn LXP-150 (veggmontert, venstre og høyre) · subbass Fohhn AS-22"
-      ],
-      [
-        "Medhør",
-        "Fohhn LXP-60 ved alteret"
-      ],
-      [
-        "Sangermonitor",
-        "RCF ART 712-A MK5 (aktiv, valgfri) · gjengir Mik 1–3"
-      ],
-      [
-        "Innganger",
-        "TL 1 · TL 2 · Lesepult · Mik 1–3 · ekstern mikser (stereo linje)"
-      ],
-      [
-        "Ekstern mikser",
-        "Allen & Heath ZED60-14FX"
-      ],
-      [
-        "Bluetooth",
-        "Radial BT-Pro V2, koblet til mikseren"
-      ],
-      [
-        "Utganger",
-        "Hoved venstre/høyre · medhør · sangermonitor · teleslynge · Auracast · strømming · mono program"
-      ],
-      [
-        "Teleslynge",
-        ""
-      ],
-      [
-        "Dokumentasjon",
-        ""
+        "2 × Fohhn LXP-150 · Fohhn AS-22 subbass · Fohhn LXP-60"
       ]
     ],
     "bilde": {
