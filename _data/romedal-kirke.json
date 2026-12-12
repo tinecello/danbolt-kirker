@@ -2,6 +2,384 @@
   "slug": "romedal-kirke",
   "navn": "Romedal kirke",
   "sted": "Stange",
-  "kommer": true,
-  "appfarge": "#8a6413"
+  "fakta": "",
+  "ingress": "Her finner du det du trenger for å bruke lyd og lys i kirken, og praktisk informasjon for deg som skal ha et arrangement her.",
+  "hovedbilde": {
+    "src": "",
+    "tekst": "Kirkerommet sett fra inngangen mot koret"
+  },
+  "oppgaver": [
+    {
+      "id": "tale",
+      "tittel": "Gudstjeneste, begravelse, vielse",
+      "undertittel": "Tale og vanlig bruk",
+      "steg": [
+        {
+          "tekst": "Gå til styringspanelet i koret, nederst på høyre side.",
+          "bilde": {
+            "src": "",
+            "tekst": "Styringspanelet i koret"
+          }
+        },
+        {
+          "tekst": "Snakk som vanlig, både i den trådløse mikrofonen og ved lesepulten.",
+          "tips": "Hvor nær mikrofonen du bør være, avhenger av hvor kraftig stemme du har.",
+          "bilde": {
+            "src": "",
+            "tekst": "Taler ved lesepulten"
+          }
+        }
+      ],
+      "etter": "Hold «ALL LYD AV/PÅ» inne i 2 sekunder. Skru av mikrofonen og legg den tilbake i skapet."
+    },
+    {
+      "id": "konsert",
+      "tittel": "Konsert med egen lydtekniker",
+      "undertittel": "Egen mikser og eget utstyr",
+      "steg": [
+        {
+          "tekst": "Koble mikseren til kirkens anlegg.",
+          "tips": "Ta kontakt med kirkens kontaktperson før arrangementet for å avtale tilkobling.",
+          "bilde": {
+            "src": "",
+            "tekst": "Tilkobling for ekstern mikser"
+          }
+        },
+        {
+          "tekst": "Skyv opp feideren «Ekstern mikser» på styringspanelet.",
+          "tips": "Nå går lyden fra mikseren ut i kirkens høyttalere. Alle ekstra mikrofoner og instrumenter kobles til mikseren.",
+          "bilde": {
+            "src": "",
+            "tekst": "Feideren «Ekstern mikser» på skjermen",
+            "skjul": true
+          }
+        },
+        {
+          "tekst": "Trenger du strøm til utstyret? Se Praktisk lenger ned.",
+          "bilde": {
+            "src": "",
+            "tekst": "Stikkontakter nær koret"
+          }
+        }
+      ],
+      "etter": "Skyv feideren «Ekstern mikser» helt ned, hold «ALL LYD AV/PÅ» inne i 2 sekunder og koble fra mikseren.",
+      "video": {
+        "tittel": "Koble til ekstern mikser",
+        "varighet": "2 min",
+        "src": ""
+      }
+    },
+    {
+      "id": "kor",
+      "tittel": "Kor og musikere",
+      "undertittel": "Solist, kor og instrumenter",
+      "steg": [
+        {
+          "tekst": "Hold «ALL LYD AV/PÅ» inne i 2 sekunder på styringspanelet i koret.",
+          "bilde": {
+            "src": "",
+            "tekst": "Skjermen med «ALL LYD AV/PÅ»-knappen",
+            "skjul": true
+          }
+        },
+        {
+          "tekst": "Solisten bruker den trådløse solistmikrofonen. Den ligger hos organisten.",
+          "bilde": {
+            "src": "",
+            "tekst": "Solistmikrofonen ved orgelet",
+            "skjul": true
+          }
+        },
+        {
+          "tekst": "Trenger kor eller instrumenter egne mikrofoner, brukes en ekstern mikser.",
+          "tips": "Se «Konsert med egen lydtekniker».",
+          "bilde": {
+            "src": "",
+            "tekst": "Kor med mikrofoner",
+            "skjul": true
+          }
+        },
+        {
+          "tekst": "Juster solistmikrofonen med feideren på styringspanelet.",
+          "bilde": {
+            "src": "",
+            "tekst": "Feiderne på skjermen"
+          }
+        }
+      ],
+      "etter": "Hold «ALL LYD AV/PÅ» inne i 2 sekunder. Legg solistmikrofonen tilbake hos organisten.",
+      "video": {
+        "tittel": "Trådløs mikrofon: på, av og batteri",
+        "varighet": "2 min",
+        "src": ""
+      }
+    },
+    {
+      "id": "lys",
+      "tittel": "Bare lys",
+      "undertittel": "Slå lyset av og på",
+      "lenke": "#lys"
+    }
+  ],
+  "panel": {
+    "plassering": "I koret, nederst på høyre side",
+    "ui": {
+      "src": "",
+      "tekst": "Skjermbildet på styringspanelet i Brandval kirke"
+    },
+    "bilde": {
+      "src": "",
+      "tekst": "Foto av styringspanelet i koret",
+      "skjul": true
+    },
+    "programmer": [],
+    "skyvere": [
+      {
+        "navn": "TL 1",
+        "forklaring": "Trådløs mikrofon 1 (hodebøyle)"
+      },
+      {
+        "navn": "TL 2",
+        "forklaring": "Trådløs mikrofon 2 (hodebøyle)"
+      },
+      {
+        "navn": "Lesepult",
+        "forklaring": "Mikrofonen på lesepulten"
+      },
+      {
+        "navn": "Mik 1–3",
+        "forklaring": "Mikrofoninngang 1–3"
+      },
+      {
+        "navn": "Ekstern mikser",
+        "forklaring": "Lyden fra en mikser som er koblet til"
+      }
+    ],
+    "merker": [
+      {
+        "b": "A",
+        "x": 2.6,
+        "y": 47,
+        "tittel": "Feiderne",
+        "tekst": "Én feider for hver mikrofon. Bruk dem bare hvis noe er for svakt eller for sterkt. Skyv opp for sterkere, ned for svakere.",
+        "skyvere": true
+      },
+      {
+        "b": "B",
+        "x": 2.6,
+        "y": 71.5,
+        "tittel": "Mute",
+        "tekst": "Slår av lyden fra én mikrofon. Trykk en gang til for å slå den på igjen."
+      },
+      {
+        "b": "C",
+        "x": 69.5,
+        "y": 21,
+        "tittel": "Ekstern mikser",
+        "tekst": "Brukes bare når en lydtekniker har koblet til egen mikser. La den ellers stå nede."
+      },
+      {
+        "b": "D",
+        "x": 84,
+        "y": 24.5,
+        "tittel": "Master",
+        "tekst": "Volum for hele kirken."
+      },
+      {
+        "b": "E",
+        "x": 27.5,
+        "y": 86.5,
+        "tittel": "ALL LYD AV/PÅ",
+        "tekst": "Slår hele anlegget på og av. Hold knappen inne i 2 sekunder."
+      }
+    ]
+  },
+  "plan": {
+    "w": 100,
+    "h": 120,
+    "rom": [
+      [
+        11,
+        0,
+        8,
+        8
+      ],
+      [
+        0,
+        8,
+        30,
+        9
+      ],
+      [
+        9,
+        17,
+        12,
+        19
+      ]
+    ],
+    "etiketter": [
+      {
+        "x": 15,
+        "y": 4.4,
+        "t": "KOR"
+      },
+      {
+        "x": 4.5,
+        "y": 12.8,
+        "t": "SIDEKORS"
+      },
+      {
+        "x": 25.5,
+        "y": 12.8,
+        "t": "SIDEKORS"
+      },
+      {
+        "x": 15,
+        "y": 24,
+        "t": "SKIP"
+      }
+    ],
+    "punkter": [
+      {
+        "id": "panel",
+        "kat": "lyd",
+        "navn": "Styringspanel",
+        "tekst": "I koret, nederst på høyre side. Her slår du lyden av og på."
+      },
+      {
+        "id": "skap",
+        "kat": "lyd",
+        "navn": "Teknisk skap",
+        "tekst": "I koret, på høyre side. Her står lydprosessoren, forsterkeren til høyttalerne, teleslyngeforsterkeren og mottakerne for de trådløse mikrofonene."
+      },
+      {
+        "id": "lesepult",
+        "kat": "lyd",
+        "navn": "Lesepult med mikrofon",
+        "tekst": "I koret, på høyre side. Mikrofonen er fast montert og alltid klar."
+      },
+      {
+        "id": "orgel",
+        "kat": "lyd",
+        "navn": "Galleri med orgel",
+        "tekst": "Orgelet står på galleriet over inngangen. Solistmikrofonen ligger hos organisten."
+      },
+      {
+        "id": "brytere",
+        "kat": "lys",
+        "navn": "Lysbrytere",
+        "tekst": ""
+      },
+      {
+        "id": "inngang",
+        "kat": "praktisk",
+        "navn": "Hovedinngang",
+        "tekst": "Også nødutgang."
+      },
+      {
+        "id": "toalett",
+        "kat": "praktisk",
+        "navn": "Toalett",
+        "tekst": ""
+      },
+      {
+        "id": "strom",
+        "kat": "praktisk",
+        "navn": "Stikkontakter for utstyr",
+        "tekst": ""
+      },
+      {
+        "id": "nodutgang",
+        "kat": "praktisk",
+        "navn": "Andre nødutganger",
+        "tekst": ""
+      }
+    ]
+  },
+  "lys": {
+    "tekst": "Lyset i kirkerommet slås av og på med vanlige brytere. Det er ingen dimming eller lysprogrammer.",
+    "hvor": "",
+    "bilde": {
+      "src": "",
+      "tekst": "Bryterpanelet med merking synlig"
+    },
+    "brytere": [],
+    "for": "",
+    "etter": "",
+    "konsertlys": null
+  },
+  "hjelp": [
+    {
+      "q": "Mikrofonen gir ingen lyd",
+      "a": "Sjekk at mikrofonen er skrudd på. Se etter om «Mute» lyser for mikrofonen på styringspanelet. Blinker lampen på mikrofonen, må batteriet byttes."
+    },
+    {
+      "q": "Det hyler eller piper",
+      "a": "Skyv feideren for mikrofonen litt ned på styringspanelet. Ikke gå rett foran høyttalerne med mikrofonen."
+    },
+    {
+      "q": "Skjermen på styringspanelet er svart",
+      "a": "Trykk på skjermen. Er den fortsatt svart, sjekk at nettverkskabelen sitter godt i styringspanelet, og at strømmen til hele lydanlegget er slått på. Hjelper ikke det, kontakt kirkens kontaktperson."
+    },
+    {
+      "q": "Det kommer ingen lyd fra mikseren",
+      "a": "Sjekk at feideren «Ekstern mikser» er skjøvet opp og ikke står på «Mute», og at kablene fra mikseren sitter i."
+    },
+    {
+      "q": "Må vi justere lyden underveis?",
+      "a": "Nei. Lyden er innstilt for hele kirken. Bruk feiderne bare hvis noe er for svakt eller for sterkt."
+    }
+  ],
+  "teknisk": {
+    "intro": "Lydanlegget ble installert i 2026. Eksisterende høyttalere og forsterker er videreført og optimalisert i ny lydprosessor.",
+    "kjede": [
+      "Mikrofoner / ekstern mikser",
+      "Allen & Heath AHM-16 (DSP)",
+      "IHOS forsterker",
+      "BOSE front · Martin Audio bak"
+    ],
+    "spesifikasjoner": [
+      [
+        "Lydprosessor (DSP)",
+        "Allen & Heath AHM-16"
+      ],
+      [
+        "Forsterker",
+        "IHOS – Intelligent Audio · eksisterende"
+      ],
+      [
+        "Høyttalere front",
+        "BOSE søyler · eksisterende"
+      ],
+      [
+        "Høyttalere bak",
+        "Martin Audio · eksisterende"
+      ]
+    ],
+    "bilde": {
+      "src": "",
+      "tekst": "Skapet innvendig med DSP, forsterker og trådløse mottakere",
+      "skjul": true
+    }
+  },
+  "galleri": [
+    {
+      "src": "",
+      "tekst": "Ekstra bilde"
+    },
+    {
+      "src": "",
+      "tekst": "Ekstra bilde"
+    },
+    {
+      "video": true,
+      "tittel": "Ekstra video",
+      "src": ""
+    }
+  ],
+  "lenkeversjon": 1,
+  "appfarge": "#8a3b2c",
+  "publisert": false,
+  "skjult": true,
+  "paForsiden": true
 }
