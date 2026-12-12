@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 120" font-family="Manrope, Helvetica, Arial, sans-serif">
+<title>Plantegning av Romedal kirke</title>
+<path d="M38 17L43 9H57L62 17H71V93H64V110H36V93H29V16Z" fill="#fff" stroke="#25211f" stroke-width=".5" stroke-linejoin="miter"/>
+<g stroke="#25211f" stroke-width=".5" fill="none" stroke-linecap="square">
+<path d="M38 17V21M38 25V30"/>
+<path d="M62 17V21M62 25V30"/>
+<path d="M29 30H38M62 30H71"/>
+<path d="M36 93H44M56 93H64"/>
+<path d="M44 93V103M56 93V103"/>
+</g>
+<g stroke="#25211f" stroke-width=".3" fill="none">
+<path d="M38 30H41M59 30H62"/>
+<path d="M43 20Q50 25 57 20"/>
+</g>
+<g stroke="#c4c1b9" stroke-width=".45" fill="none"><path d="M32 36.0L45 36.0"/><path d="M55 36.0L68 36.0"/><path d="M32 39.2L45 39.2"/><path d="M55 39.2L68 39.2"/><path d="M32 42.4L45 42.4"/><path d="M55 42.4L68 42.4"/><path d="M32 45.6L45 45.6"/><path d="M55 45.6L68 45.6"/><path d="M32 48.8L45 48.8"/><path d="M55 48.8L68 48.8"/><path d="M32 52.0L45 52.0"/><path d="M55 52.0L68 52.0"/><path d="M32 55.2L45 55.2"/><path d="M55 55.2L68 55.2"/><path d="M32 58.4L45 58.4"/><path d="M55 58.4L68 58.4"/><path d="M32 68.0L45 68.0"/><path d="M55 68.0L68 68.0"/><path d="M32 71.2L45 71.2"/><path d="M55 71.2L68 71.2"/><path d="M32 74.4L45 74.4"/><path d="M55 74.4L68 74.4"/><path d="M32 77.6L45 77.6"/><path d="M55 77.6L68 77.6"/><path d="M32 80.8L45 80.8"/><path d="M55 80.8L68 80.8"/><path d="M32 84.0L45 84.0"/><path d="M55 84.0L68 84.0"/><path d="M32 87.2L45 87.2"/><path d="M55 87.2L68 87.2"/></g>
+<rect x="44" y="11" width="12" height="4" fill="#e7e8e5" stroke="#25211f" stroke-width=".3"/>
+<g fill="#61554c" font-size="2" font-weight="600" letter-spacing=".25" text-anchor="middle">
+<text x="50" y="13.8" font-size="1.4" font-weight="500" letter-spacing="0">ALTER</text>
+<text x="50" y="28">KOR</text>
+<text x="33.5" y="24" font-size="1.3">SAKRISTI</text>
+<text x="66.5" y="24" font-size="1.3">SAKRISTI</text>
+<text x="50" y="34.5">SKIP</text>
+<text x="50" y="108">VÅPENHUS</text>
+<text x="50" y="117">▲ HOVEDINNGANG</text>
+</g>
+<g>
+<rect x="3" y="86" width="24" height="19" fill="#fff" stroke="#25211f" stroke-width=".4" stroke-dasharray="1.2 1"/>
+<rect x="9" y="91" width="12" height="6" fill="#e7e8e5" stroke="#25211f" stroke-width=".3"/>
+<g fill="#61554c" text-anchor="middle" font-weight="600" letter-spacing=".25">
+<text x="15" y="84" font-size="2">GALLERI</text>
+<text x="15" y="94.7" font-size="1.7">ORGEL</text>
+<text x="15" y="89.2" font-size="1.4" font-weight="500" letter-spacing="0">Over inngangen</text>
+</g></g>
+</svg>

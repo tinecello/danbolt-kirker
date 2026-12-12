@@ -5,7 +5,7 @@
   "fakta": "",
   "ingress": "Her finner du det du trenger for å bruke lyd og lys i kirken, og praktisk informasjon for deg som skal ha et arrangement her.",
   "hovedbilde": {
-    "src": "",
+    "src": "/bilder/romedal-kirke/hovedbilde.jpg",
     "tekst": "Kirkerommet sett fra inngangen mot koret"
   },
   "oppgaver": [
@@ -17,7 +17,7 @@
         {
           "tekst": "Gå til styringspanelet i koret, nederst på høyre side.",
           "bilde": {
-            "src": "",
+            "src": "/bilder/romedal-kirke/styringspanel.jpg",
             "tekst": "Styringspanelet i koret"
           }
         },
@@ -294,7 +294,11 @@
         "navn": "Andre nødutganger",
         "tekst": ""
       }
-    ]
+    ],
+    "bilde": {
+      "src": "/bilder/romedal-kirke/plantegning.svg",
+      "tekst": "Plantegning av Romedal kirke"
+    }
   },
   "lys": {
     "tekst": "Lyset i kirkerommet slås av og på med vanlige brytere. Det er ingen dimming eller lysprogrammer.",
