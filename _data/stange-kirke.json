@@ -27,7 +27,8 @@
           "tips": "Hvor nær mikrofonen du bør være, avhenger av hvor kraftig stemme du har.",
           "bilde": {
             "src": "",
-            "tekst": "Taler ved lesepulten"
+            "tekst": "Taler ved lesepulten",
+            "skjul": true
           }
         }
       ],
@@ -74,7 +75,8 @@
           "tekst": "Sangere og solister bruker mikrofonene «Mik 1», «Mik 2» og «Mik 3».",
           "bilde": {
             "src": "",
-            "tekst": "Mikrofonene Mik 1–3"
+            "tekst": "Mikrofonene Mik 1–3",
+            "skjul": true
           }
         },
         {
