@@ -26,7 +26,8 @@
           "tips": "Hvor nær mikrofonen du bør være, avhenger av hvor kraftig stemme du har.",
           "bilde": {
             "src": "",
-            "tekst": "Taler ved lesepulten"
+            "tekst": "Taler ved lesepulten",
+            "skjul": true
           }
         }
       ],
@@ -103,7 +104,8 @@
           "tekst": "Juster solistmikrofonen med feideren på styringspanelet.",
           "bilde": {
             "src": "",
-            "tekst": "Feiderne på skjermen"
+            "tekst": "Feiderne på skjermen",
+            "skjul": true
           }
         }
       ],
