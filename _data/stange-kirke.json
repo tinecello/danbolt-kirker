@@ -32,7 +32,12 @@
           }
         }
       ],
-      "etter": "Skru av mikrofonen og legg den tilbake på plass."
+      "etter": "Skru av mikrofonen og legg den tilbake på plass.",
+      "video": {
+        "tittel": "",
+        "varighet": "",
+        "src": ""
+      }
     },
     {
       "id": "konsert",
@@ -64,7 +69,12 @@
           }
         }
       ],
-      "etter": "Skyv feideren «Ekstern mikser» helt ned og koble fra mikseren."
+      "etter": "Skyv feideren «Ekstern mikser» helt ned og koble fra mikseren.",
+      "video": {
+        "tittel": "",
+        "varighet": "",
+        "src": ""
+      }
     },
     {
       "id": "kor",
@@ -106,7 +116,12 @@
           }
         }
       ],
-      "etter": "Skru av mikrofonene og legg dem tilbake på plass."
+      "etter": "Skru av mikrofonene og legg dem tilbake på plass.",
+      "video": {
+        "tittel": "",
+        "varighet": "",
+        "src": ""
+      }
     },
     {
       "id": "lys",
