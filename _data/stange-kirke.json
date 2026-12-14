@@ -156,8 +156,16 @@
         "forklaring": "Mikrofonen på lesepulten"
       },
       {
-        "navn": "Mik 1–3",
-        "forklaring": "Mikrofoner for tale og sang"
+        "navn": "Mik 1",
+        "forklaring": "Mikrofoninngang 1"
+      },
+      {
+        "navn": "Mik 2",
+        "forklaring": "Mikrofoninngang 2"
+      },
+      {
+        "navn": "Kirkeklokker",
+        "forklaring": "Lyden fra kirkeklokkene"
       },
       {
         "navn": "Ekstern mikser",
